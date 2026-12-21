@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 .sign span{font:600 10px 'Playfair Display',serif;letter-spacing:.28em}
 .curtain{margin-top:16px;height:250px;display:flex;align-items:center;justify-content:center;border:6px solid #17110f;background:linear-gradient(#000a,#0000 25%,#0000 75%,#0009),repeating-linear-gradient(90deg,#e9e2d3 0 9px,#aaa397 14px,#1d1a18 19px 30px,#6b665e 34px,#e9e2d3 38px)}
 .lens{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#cfe0ee 0 4%,#2a3a4a 14%,#06080b 46%,#1a1a1a 47% 58%,#c9ab68 59% 64%,#3a2e17 65% 69%,#111 70%);box-shadow:0 10px 24px #000b}
-#live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(1) contrast(1.1)}
+#live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .curtain{position:relative;overflow:hidden}
 .shutter{margin-top:16px;width:100%;padding:15px;background:linear-gradient(#e6cf95,#b3904a);color:#2a1d08;font-weight:800;font-size:18px;letter-spacing:.1em;border-radius:3px;box-shadow:0 4px 0 #5c4620}
 .shutter:active{transform:translateY(3px);box-shadow:0 1px 0 #5c4620}
@@ -43,8 +43,8 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 
 <style>
 .polaroid{background:#fbf7ee;padding:14px 14px 56px;border-radius:4px;box-shadow:0 14px 40px #000a;width:min(280px,80vw);position:relative}
-.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) brightness(.15) blur(5px);transition:filter 6s}
-.polaroid img.done{filter:grayscale(1) contrast(1.1)}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:brightness(.15) blur(5px);transition:filter 6s}
+.polaroid img.done{filter:none}
 .bar{width:min(280px,80vw);height:16px;border:2px solid #fdf3e1;border-radius:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#c9ab68;transition:width .9s}
 #msg{font-size:18px;min-height:56px;line-height:1.5}
@@ -290,7 +290,7 @@ async function makeStrip(){
   const me = await load(photo);
   const pals = await Promise.all(CONFIG.friends.map(f => load(art(f))));
   const tiny = await load(BODY);
-  const cut = (i,draw) => { const y=36+i*(fh+gap); x.save(); x.beginPath(); x.rect(X,y,fw,fh); x.clip(); x.fillStyle='#d8d0c2'; x.fillRect(X,y,fw,fh); draw(y); x.restore(); mono(x,X,y,fw,fh); };
+  const cut = (i,draw) => { const y=36+i*(fh+gap); x.save(); x.beginPath(); x.rect(X,y,fw,fh); x.clip(); x.fillStyle='#d8d0c2'; x.fillRect(X,y,fw,fh); draw(y); x.restore(); };
   const crop = (y,zoom,up) => { const s=fw*zoom; x.drawImage(me,X-(s-fw)/2,y-(s-fh)*up,s,s); };
   const circle = (im,cx,cy,r,emoji) => {
     x.save(); x.beginPath(); x.arc(cx,cy,r,0,7); x.fillStyle='#f3ead8'; x.fill(); x.clip();
@@ -304,7 +304,7 @@ async function makeStrip(){
     else {
       x.fillStyle='#08090f'; x.fillRect(X,y,fw,fh);
       for(let i=0;i<120;i++){ x.fillStyle='#fff'; x.fillRect(X+Math.random()*fw,y+Math.random()*fh,2,2); }
-      x.fillStyle='#7d92ad'; x.beginPath(); x.arc(W/2,y+fh+470,600,0,7); x.fill();
+      x.fillStyle='#3f8fdc'; x.beginPath(); x.arc(W/2,y+fh+470,600,0,7); x.fill();
     }
     CONFIG.friends.forEach((f,i)=>{ const h=f.sh, w=h*f.w/f.h; if(pals[i]) x.drawImage(pals[i],X+fw*f.sx-w/2,y+fh-(f.sb||0)-h,w,h); });
     if(tiny) x.drawImage(tiny,W/2-68,y+252,136,116);
