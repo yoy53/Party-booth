@@ -171,7 +171,7 @@ function play(name, at=0, vol=1){
 function unlock(){
   try{
     ac = ac || new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
-    if(!master){ master = ac.createGain(); master.gain.value = sound?1:0; master.connect(ac.destination); newBus(); }
+    if(!master){ master = ac.createGain(); master.gain.value = sound?1:0; const out = ac.createGain(); out.gain.value = .54; master.connect(out).connect(ac.destination); newBus(); }
     if(!('song' in sfx)) for(const k in SFX){ sfx[k] = null; decode(SFX[k], b=>{ sfx[k] = b; }); }
     if(!clips.length) VOICES.forEach((v,i)=>{ const bin = atob(v.b), a = new Uint8Array(bin.length); for(let k=0;k<bin.length;k++) a[k] = bin.charCodeAt(k); clips[i] = null; ac.decodeAudioData(a.buffer, b=>{ clips[i] = b; }, ()=>{}); });
   }catch(e){}
@@ -195,18 +195,19 @@ function noise(at, dur, freq, q, vol, attack=.003){
   s.connect(f).connect(g).connect(bus); s.start(t, Math.random()); s.stop(t+dur+.02);
 }
 const beep = (freq, dur, type, vol, to) => tone(0, freq, dur, type, vol, to);
-function boom(){ play('popper',0,.45); }
+function boom(){ play('popper',0,.22); }
 function shutterSound(){ play('shutter',0,1); }
 function voice(at, i){
   if(!bus || !clips[i]) return;
-  const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = clips[i]; g.gain.value = 1.5;
+  const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = clips[i]; g.gain.value = 2;
   s.connect(g).connect(bus); s.start(ac.currentTime+at);
 }
 function celebrate(){
-  play('fanfare'); play('cheer',.3,.8); play('applause',.2,.7); play('fireworks',.1,.6);
-  let t = 1.6;
-  VOICES.forEach((v,i)=>{ voice(t,i); t += v.d + .2; });
-  play('song',t+.2,.9); play('cheer',t+12,.9); play('applause',t+12,.8);
+  // 목소리가 또렷하게 들리도록, 말하는 동안에는 다른 소리를 작게
+  play('fanfare',0,.6); play('cheer',.2,.3); play('fireworks',.1,.25);
+  let t = 2;
+  VOICES.forEach((v,i)=>{ voice(t,i); t += v.d + .3; });
+  play('applause',t,.6); play('cheer',t,.5); play('song',t+.8,.9); play('cheer',t+13.6,.8); play('applause',t+13.6,.7);
 }
 function printSound(sec){
   for(let t=0;t<sec;t+=.18){ tone(t,95,.13,'sawtooth',.06,120); noise(t,.14,2400,3,.09,.02); noise(t+.09,.02,4200,4,.14); }
@@ -429,7 +430,7 @@ async function printOut(){
   state.innerHTML='인화 완료!<br>사진을 <b>길게 눌러</b> 저장하세요';
 }
 
-function autoPrint(){ clearTimeout(autoT); const me = run; autoT = setTimeout(()=>{ if(me===run && $('s-party').classList.contains('on')) printOut(); }, 27000); }
+function autoPrint(){ clearTimeout(autoT); const me = run; autoT = setTimeout(()=>{ if(me===run && $('s-party').classList.contains('on')) printOut(); }, 29000); }
 function swapFrame(){
   theme = theme==='space' ? 'stage' : 'space'; strip = '';
   drawSpace();
