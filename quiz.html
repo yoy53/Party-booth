@@ -77,10 +77,9 @@ function render(){
   giveUp.onclick = () => { giveUp.hidden=true; add('<div class="box how">'+p.how.map(t=>'<p>'+t+'</p>').join('')+'</div>'); };
 }
 function done(){
-  add('<p class="no">CASE CLOSED</p>'); add('<h1>비밀 주소 해금</h1>'); add('<p>혼자 있을 때, 예쁜 표정으로 입장하세요.</p>'); add(`<code>${URL_}</code>`);
-  add(`<a class="go" href="${URL_}" target="_blank" rel="noopener">부스 입장하기</a>`);
-  const copy=add('<button>주소 복사</button>');
-  copy.onclick=()=>navigator.clipboard.writeText(URL_).then(()=>copy.textContent='복사 완료!').catch(()=>copy.textContent='주소를 길게 눌러 복사해 주세요');
+  add('<p class="no">CASE CLOSED</p>'); add('<h1>🔓 잠금 해제!</h1>'); add('<p>혼자 있을 때, 예쁜 표정으로 입장하세요.</p>');
+  add(`<a class="go" href="${URL_}#k=CHEESE">부스 입장하기</a>`);
+  setTimeout(()=>{ location.href = URL_+'#k=CHEESE'; }, 2500);
 }
 window.claude?.hot?.snapshot(()=>({n}));
 const start = d => { n = d?.n|0; render(); };
