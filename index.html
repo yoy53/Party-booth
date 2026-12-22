@@ -316,7 +316,7 @@ function party(){
     ring.append(el);
     const me = run; setTimeout(()=>{ if(me===run) beep(500+i*120,.18,'triangle',.12,900+i*120); }, d*1000);
   });
-  const title = $('title'); title.textContent = 'おめでとう！';
+  const title = $('title'); title.innerHTML = '<span style="display:block;font-size:.62em;line-height:1.1;letter-spacing:.04em"></span>おめでとう！'; title.firstChild.textContent = CONFIG.name;
   title.style.animation='none'; void title.offsetWidth; title.style.animation='';
   fireworks(9);
   celebrate();
