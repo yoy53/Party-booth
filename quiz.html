@@ -40,8 +40,8 @@ const PUZZLES = [
  {t:"네 자리 금고", type:"text", mode:"numeric", a:"3916", how:["① 맨 위 두 줄(2506, 0815)은 숫자 하나만, 자리까지 맞아요. 5가 정답이면 2번째이면서 4번째여야 해서 불가능해요. 0도 마찬가지. → <b>0, 5 탈락</b>", "② 0815에 남은 건 8, 1 중 하나예요. 1582는 1, 8, 2 중 하나만 맞으니 → <b>2 탈락</b>", "③ 2506에 남은 건 6뿐 → <b>6은 4번째</b>", "④ 5239는 두 개가 맞는데 남은 후보가 3, 9뿐 → <b>3, 9 있음</b>", "⑤ 6380은 두 개만 맞는데 6, 3이 벌써 있어요. → 8 탈락, 그래서 <b>1은 3번째</b>", "⑥ 남은 1, 2번째에 3과 9. 6380에서 3은 2번째가 아니에요. → <b>3916</b>"],
   body:`<p>비밀번호는 서로 다른 숫자 4개.<br><b>S</b> 숫자와 자리가 모두 맞음 · <b>B</b> 숫자는 있지만 자리가 틀림</p><table><tr><td>2506</td><td>1S 0B</td></tr><tr><td>0815</td><td>1S 0B</td></tr><tr><td>1582</td><td>0S 1B</td></tr><tr><td>5239</td><td>0S 2B</td></tr><tr><td>6380</td><td>0S 2B</td></tr></table>`,
   hints:["2506과 0815는 각각 숫자 하나만, 자리까지 맞아요. 둘 다 들어 있는 0과 5부터 의심해 보세요.","0과 5는 비밀번호에 없어요."]},
- {t:"성냥개비 한 개", type:"text", mode:"text", a:"1日=24H", how:["① 목표: 이 식을 <b>1日 = 24h</b> (1일은 24시간)로 만드는 거예요. 日은 '날 일' 한자예요.","② 日은 8처럼 네모 안에 가운데 줄이 하나 있는 모양이에요.","③ 6은 8에서 오른쪽 위 성냥 하나가 모자란 모양이에요.","④ 마지막의 대문자 H에서 오른쪽 위 성냥 하나를 빼면 소문자 <b>h</b>가 돼요.","⑤ 그 성냥을 6의 오른쪽 위에 붙이면 6이 <b>日</b>이 돼요. 답: <b>1日 = 24h</b>"],
-  body:`<p>식이 이상해요. <b>성냥 딱 한 개만 옮겨서</b> '하루는 24시간'이라는 뜻의 식으로 만드세요.</p><svg viewBox="0 0 312 80" width="100%" style="max-width:340px;display:block;margin:6px auto" role="img" aria-label="성냥개비로 만든 식 1 6 = 2 4 H"><line x1="42" y1="8" x2="42" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="8" r="4.2" fill="#c0392b"/><line x1="42" y1="38" x2="42" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="38" r="4.2" fill="#c0392b"/><line x1="64" y1="5" x2="92" y2="5" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="5" r="4.2" fill="#c0392b"/><line x1="96" y1="38" x2="96" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="96" cy="38" r="4.2" fill="#c0392b"/><line x1="64" y1="65" x2="92" y2="65" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="65" r="4.2" fill="#c0392b"/><line x1="60" y1="38" x2="60" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="38" r="4.2" fill="#c0392b"/><line x1="60" y1="8" x2="60" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="8" r="4.2" fill="#c0392b"/><line x1="64" y1="35" x2="92" y2="35" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="35" r="4.2" fill="#c0392b"/><line x1="112" y1="26" x2="142" y2="26" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="26" r="4.2" fill="#c0392b"/><line x1="112" y1="44" x2="142" y2="44" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="44" r="4.2" fill="#c0392b"/><line x1="172" y1="5" x2="200" y2="5" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="172" cy="5" r="4.2" fill="#c0392b"/><line x1="204" y1="8" x2="204" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="204" cy="8" r="4.2" fill="#c0392b"/><line x1="172" y1="65" x2="200" y2="65" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="172" cy="65" r="4.2" fill="#c0392b"/><line x1="168" y1="38" x2="168" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="168" cy="38" r="4.2" fill="#c0392b"/><line x1="172" y1="35" x2="200" y2="35" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="172" cy="35" r="4.2" fill="#c0392b"/><line x1="254" y1="8" x2="254" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="254" cy="8" r="4.2" fill="#c0392b"/><line x1="254" y1="38" x2="254" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="254" cy="38" r="4.2" fill="#c0392b"/><line x1="218" y1="8" x2="218" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="218" cy="8" r="4.2" fill="#c0392b"/><line x1="222" y1="35" x2="250" y2="35" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="222" cy="35" r="4.2" fill="#c0392b"/><line x1="268" y1="8" x2="268" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="268" cy="8" r="4.2" fill="#c0392b"/><line x1="268" y1="38" x2="268" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="268" cy="38" r="4.2" fill="#c0392b"/><line x1="304" y1="8" x2="304" y2="32" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="304" cy="8" r="4.2" fill="#c0392b"/><line x1="304" y1="38" x2="304" y2="62" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="304" cy="38" r="4.2" fill="#c0392b"/><line x1="272" y1="35" x2="300" y2="35" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/><circle cx="272" cy="35" r="4.2" fill="#c0392b"/></svg><p class="math" style="font-size:15px">정답칸에는 옮긴 뒤의 식을 적어요. 한자가 어려우면 日 대신 <b>일</b>이라고 써도 돼요. 예: 1일=24h</p>`,
+ {t:"성냥개비 한 개", type:"match", a:"OK", how:["① 목표: 이 식을 <b>1日 = 24h</b> (1일은 24시간)로 만드는 거예요. 日은 '날 일' 한자예요.","② 日은 8처럼 네모 안에 가운데 줄이 하나 있는 모양이에요.","③ 6은 8에서 오른쪽 위 성냥 하나가 모자란 모양이에요.","④ 마지막의 대문자 H에서 오른쪽 위 성냥 하나를 빼면 소문자 <b>h</b>가 돼요.","⑤ 그 성냥을 6의 오른쪽 위 빈 자리로 옮기면 6이 <b>日</b>이 돼요."],
+  body:`<p>식이 이상해요. <b>성냥 딱 한 개만 옮겨서</b> '하루는 24시간'이라는 뜻의 식으로 만드세요.</p><p class="hint">성냥을 눌러 집고, 연한 빈 자리를 누르면 옮겨져요. 한자 日(날 일)이 들어가요.</p>`,
   hints:["日(날 일)은 8처럼 생겼어요. 숫자 중에 8과 비슷한 건 어떤 거죠?","대문자 H에서 성냥 하나를 빼면 소문자 h가 돼요. 그 성냥을 어디에 붙일까요?"]},
  {t:"파티 계산서", type:"text", mode:"numeric", a:"25", how:["① 첫째 줄: 🎂 세 개가 30 → <b>🎂 = 10</b>", "② 둘째 줄: 10 + 🎁 두 개 = 20 → <b>🎁 = 5</b>", "③ 셋째 줄: 5 + 🎈 두 개 = 11 → <b>🎈 = 3</b>", "④ 마지막 줄은 곱하기 먼저! 10 + (5 × 3) = <b>25</b>"],
   body:`<p>그림마다 숫자가 하나씩 숨어 있어요.</p><p class="math">🎂 + 🎂 + 🎂 = 30<br>🎂 + 🎁 + 🎁 = 20<br>🎁 + 🎈 + 🎈 = 11<br>🎂 + 🎁 × 🎈 = ?</p>`,
@@ -67,6 +67,43 @@ function render(){
     const btns=['여우','펭귄','곰','토끼','고양이'].map(name=>{ const b=document.createElement('button'); b.textContent=name; grid.append(b); b.onclick=()=>{ order.push(name); b.disabled=true; line.textContent=order.join(' → '); }; return b; });
     add('<button>순서 지우기</button>').onclick=()=>{ order.length=0; btns.forEach(b=>b.disabled=false); line.textContent='도착한 순서대로 눌러요'; };
     value = () => order.join(',');
+  } else if(p.type==='match'){
+    const SEG={a:[6,5,34,5],b:[38,8,38,32],c:[38,38,38,62],d:[6,65,34,65],e:[2,38,2,62],f:[2,8,2,32],g:[6,35,34,35]};
+    const G=[[4,'bc'],[58,'acdefg'],[166,'abdeg'],[216,'bcfg'],[266,'febcg']];
+    const TARGET=['bc','abcdefg','abdeg','bcfg','cefg'];
+    const on=G.map(g=>new Set(g[1])); let sel=null, moves=0;
+    const NS='http://www.w3.org/2000/svg';
+    const wrap=add('<div style="margin:8px 0"></div>');
+    const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 312 80'); svg.style.cssText='width:100%;max-width:340px;display:block;margin:0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent';
+    wrap.append(svg);
+    const info=add('<p class="hint" id="mvinfo">옮긴 횟수: 0</p>');
+    const reset=add('<button>처음으로 되돌리기</button>');
+    const mk=(n,a)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e; };
+    const draw=()=>{
+      svg.innerHTML='';
+      // 고정된 = 기호
+      [26,44].forEach(y=>{ svg.append(mk('line',{x1:112,y1:y,x2:142,y2:y,stroke:'#d9b36c','stroke-width':7,'stroke-linecap':'round'})); svg.append(mk('circle',{cx:112,cy:y,r:4.2,fill:'#c0392b'})); });
+      G.forEach((g,gi)=>{
+        for(const k of 'abcdefg'){
+          const [x1,y1,x2,y2]=SEG[k], ox=g[0], has=on[gi].has(k), isSel=sel&&sel[0]===gi&&sel[1]===k;
+          const gr=mk('g',{style:'cursor:pointer'});
+          gr.append(mk('line',{x1:x1+ox,y1,x2:x2+ox,y2,stroke:'transparent','stroke-width':20,'stroke-linecap':'round'}));
+          if(has){
+            gr.append(mk('line',{x1:x1+ox,y1,x2:x2+ox,y2,stroke:isSel?'#ff7a1a':'#d9b36c','stroke-width':isSel?9:7,'stroke-linecap':'round'}));
+            gr.append(mk('circle',{cx:x1+ox,cy:y1,r:4.2,fill:'#c0392b'}));
+          } else gr.append(mk('line',{x1:x1+ox,y1,x2:x2+ox,y2,stroke:sel?'#b79a5b':'#cdbf9d','stroke-width':sel?4:3,'stroke-dasharray':'2 5','stroke-linecap':'round',opacity:sel?.9:.35}));
+          gr.onclick=()=>{
+            if(has){ sel = isSel ? null : [gi,k]; }
+            else if(sel){ on[sel[0]].delete(sel[1]); on[gi].add(k); sel=null; moves++; }
+            document.getElementById('mvinfo').textContent='옮긴 횟수: '+moves; draw(); document.getElementById('mvinfo').textContent='옮긴 횟수: '+moves;
+          };
+          svg.append(gr);
+        }
+      });
+    };
+    reset.onclick=()=>{ G.forEach((g,i)=>on[i]=new Set(g[1])); sel=null; moves=0; draw(); document.getElementById('mvinfo').textContent='옮긴 횟수: 0'; fb.textContent=''; };
+    draw();
+    value = () => on.every((st,i)=>[...st].sort().join('')===TARGET[i]) ? 'OK' : '';
   } else {
     const input=add(`<input inputmode="${p.mode}" autocomplete="off" autocapitalize="characters" aria-label="정답" placeholder="정답">`);
     input.onkeydown=e=>{ if(e.key==='Enter') check(); };
