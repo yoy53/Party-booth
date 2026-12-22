@@ -17,25 +17,6 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 </style>
 </head>
 <body>
-<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#120d0b;color:#fdf3e1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">
-<div style="font-size:44px">🔒</div><div style="font-size:20px;font-weight:800">비밀 암호를 입력하세요</div>
-<input id="gk" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PASSWORD" style="width:min(260px,80vw);padding:14px;font-size:20px;letter-spacing:.2em;text-align:center;border-radius:8px;border:2px solid #c9ab68;background:#1d1512;color:#fdf3e1">
-<button id="gb" style="width:min(260px,80vw);padding:14px;font-size:18px;font-weight:800;border:0;border-radius:8px;background:linear-gradient(#e6cf95,#b3904a);color:#2a1d08">열기</button>
-<div id="gm" style="min-height:22px;font-size:14px;opacity:.8"></div></div>
-<script>
-(function(){
-  var g=document.getElementById('gate'), K='CHEESE';
-  function open_(){ g.remove(); try{sessionStorage.setItem('pb','1');}catch(e){} }
-  var h=(location.hash||'').toUpperCase();
-  var saved=false; try{ saved=sessionStorage.getItem('pb')==='1'; }catch(e){}
-  if(h==='#K='+K){ history.replaceState(null,'',location.pathname); open_(); return; }
-  if(saved){ open_(); return; }
-  function tryIt(){ if(document.getElementById('gk').value.replace(/\s/g,'').toUpperCase()===K) open_(); else document.getElementById('gm').textContent='땡! 퀴즈 마지막 암호를 확인하세요.'; }
-  document.getElementById('gb').onclick=tryIt;
-  document.getElementById('gk').onkeydown=function(e){ if(e.key==='Enter') tryIt(); };
-})();
-</script>
-
 
 <style>
 .booth{width:min(340px,100%);background:linear-gradient(100deg,#7d1612,#b4261d 35%,#8d1a15);border-radius:6px;padding:16px;box-shadow:0 30px 60px #000c,inset 0 0 0 1px #ffffff26}
